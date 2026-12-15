@@ -1,11 +1,11 @@
-# Company Name · Retail Data & AI Platform
+# Abo setta
 
 > An end-to-end **data engineering + local AI** platform built during my internship.
 > It turns a raw POS/ERP JSON export into a clean **medallion data warehouse** on PostgreSQL,
 > measures data quality on every run, and adds **six AI tools that run 100% locally** (Ollama),
 > all served through a bilingual (Arabic / English) React dashboard.
 
-![Architecture](docs/architecture.png)
+![Architecture](docs/architecture.svg)
 
 > **Privacy:** company data is **not** in this repository. Everything runs on one machine;
 > no data is sent to any cloud service or external AI API.
