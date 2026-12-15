@@ -229,6 +229,4 @@ Company name and logo: `frontend/src/brand.js` and `frontend/public/logo.png`.
 - Docker images for backend and frontend
 - More evaluation of the Text-to-SQL agent on a fixed question set
 
----
 
-**Author:** Your Name — Data Engineering & AI internship project
