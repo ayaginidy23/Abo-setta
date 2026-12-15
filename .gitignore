@@ -1,0 +1,28 @@
+# ===== Company data: must never leave this machine =====
+data/
+*.json
+!package.json
+!package-lock.json
+!tsconfig*.json
+*.jsonl
+profile_report.md
+
+# ===== Secrets =====
+.env
+!.env.example
+
+# ===== Python =====
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# ===== Node / React =====
+node_modules/
+dist/
+frontend/dist/
+
+# ===== Logs & OS files =====
+*.log
+.DS_Store
+Thumbs.db

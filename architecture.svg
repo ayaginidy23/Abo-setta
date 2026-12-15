@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1000" viewBox="0 0 1700 1000" font-family="Segoe UI, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8C6D1F"/>
+    </marker>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6C866"/><stop offset="55%" stop-color="#C9A227"/><stop offset="100%" stop-color="#8C6D1F"/>
+    </linearGradient>
+    <style>
+      .box { fill:#FFFFFF; stroke:#E3D7B8; stroke-width:1.5; }
+      .layer { fill:#FBF4DF; stroke:#C9A227; stroke-width:1.5; }
+      .group { fill:none; stroke:#C9A227; stroke-width:2; stroke-dasharray:8 6; }
+      .t { font-size:19px; font-weight:700; fill:#1F1B14; }
+      .s { font-size:14px; fill:#5A5246; }
+      .g { font-size:15px; font-weight:700; fill:#8C6D1F; letter-spacing:.5px; }
+      .w { font-size:15px; font-weight:700; fill:#FFFFFF; }
+      .ws { font-size:13px; fill:#FFF7DD; }
+      .line { stroke:#8C6D1F; stroke-width:2.2; fill:none; marker-end:url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1700" height="1000" fill="#FAF8F3"/>
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1F1B14">Retail Data &amp; AI Platform — Architecture</text>
+  <text x="40" y="80" class="s">Medallion data warehouse on PostgreSQL + local AI (Ollama). Everything runs on one laptop; no data leaves the machine.</text>
+
+  <!-- orchestration -->
+  <rect x="40" y="100" width="1630" height="44" rx="12" fill="url(#gold)"/>
+  <text x="60" y="128" class="w">ORCHESTRATION · run_pipeline.py</text>
+  <text x="340" y="128" class="ws">one command: load → explore → silver → gold → AI steps → 18 data-quality checks · every step timed and logged in audit.pipeline_runs · idempotent full rebuild</text>
+
+  <!-- row 1 -->
+  <rect x="40" y="200" width="180" height="200" rx="14" class="box"/>
+  <text x="58" y="234" class="g">SOURCE</text>
+  <text x="58" y="262" class="t">POS / ERP</text>
+  <text x="58" y="284" class="t">JSON export</text>
+  <text x="58" y="312" class="s">25 stores (tables)</text>
+  <text x="58" y="334" class="s">./data — never in git</text>
+
+  <rect x="250" y="200" width="180" height="200" rx="14" class="box"/>
+  <text x="268" y="234" class="g">INGESTION</text>
+  <text x="268" y="262" class="t">loader</text>
+  <text x="268" y="284" class="t">(Docker)</text>
+  <text x="268" y="312" class="s">streaming (ijson)</text>
+  <text x="268" y="334" class="s">idempotent loads</text>
+  <text x="268" y="356" class="s">audit.load_log</text>
+
+  <rect x="460" y="170" width="800" height="300" rx="18" class="group"/>
+  <text x="480" y="196" class="g">POSTGRESQL 16 · DOCKER · MEDALLION ARCHITECTURE</text>
+
+  <rect x="480" y="215" width="170" height="165" rx="12" class="layer"/>
+  <text x="496" y="248" class="t">Bronze</text>
+  <text x="496" y="274" class="s">raw records as JSONB</text>
+  <text x="496" y="296" class="s">+ row id, source file,</text>
+  <text x="496" y="318" class="s">load time (lineage)</text>
+
+  <rect x="670" y="215" width="170" height="165" rx="12" class="layer"/>
+  <text x="686" y="248" class="t">Explore</text>
+  <text x="686" y="274" class="s">JSON → columns</text>
+  <text x="686" y="296" class="s">nested lists → child</text>
+  <text x="686" y="318" class="s">views: lines, payments</text>
+  <text x="686" y="340" class="s">column profiling</text>
+
+  <rect x="860" y="215" width="170" height="165" rx="12" class="layer"/>
+  <text x="876" y="248" class="t">Silver</text>
+  <text x="876" y="274" class="s">typed &amp; deduplicated</text>
+  <text x="876" y="296" class="s">Cairo time, Arabic</text>
+  <text x="876" y="318" class="s">name normalization</text>
+  <text x="876" y="340" class="s">quarantine bad rows</text>
+
+  <rect x="1050" y="215" width="190" height="165" rx="12" class="layer"/>
+  <text x="1066" y="248" class="t">Gold</text>
+  <text x="1066" y="274" class="s">star schema:</text>
+  <text x="1066" y="296" class="s">6 dimensions, 8 facts</text>
+  <text x="1066" y="318" class="s">KPI views: RFM, ABC,</text>
+  <text x="1066" y="340" class="s">monthly, stock, reps</text>
+
+  <text x="480" y="420" class="s">schemas: bronze · explore · silver · gold · audit (quality, logs) · ai (AI results)</text>
+
+  <rect x="1300" y="200" width="170" height="200" rx="14" class="box"/>
+  <text x="1318" y="234" class="g">API</text>
+  <text x="1318" y="262" class="t">FastAPI</text>
+  <text x="1318" y="290" class="s">read-only queries</text>
+  <text x="1318" y="312" class="s">whitelisted KPIs</text>
+  <text x="1318" y="334" class="s">SSE streaming</text>
+  <text x="1318" y="356" class="s">notifications</text>
+
+  <rect x="1500" y="200" width="170" height="200" rx="14" class="box"/>
+  <text x="1518" y="234" class="g">DASHBOARD</text>
+  <text x="1518" y="262" class="t">React + Vite</text>
+  <text x="1518" y="290" class="s">KPIs, charts, alerts</text>
+  <text x="1518" y="312" class="s">AI assistant, AI lab</text>
+  <text x="1518" y="334" class="s">Arabic / English</text>
+  <text x="1518" y="356" class="s">light / dark</text>
+
+  <path d="M220 300 L248 300" class="line"/>
+  <path d="M430 300 L478 300" class="line"/>
+  <path d="M650 300 L668 300" class="line"/>
+  <path d="M840 300 L858 300" class="line"/>
+  <path d="M1030 300 L1048 300" class="line"/>
+  <path d="M1260 300 L1298 300" class="line"/>
+  <path d="M1470 300 L1498 300" class="line"/>
+
+  <!-- row 2 -->
+  <rect x="40" y="540" width="390" height="320" rx="14" class="box"/>
+  <text x="58" y="574" class="g">DATA QUALITY &amp; OBSERVABILITY</text>
+  <text x="58" y="606" class="s">• 18 checks per run (critical / warning / info)</text>
+  <text x="58" y="632" class="s">• totals vs lines, orphans, stock consistency</text>
+  <text x="58" y="658" class="s">• Arabic duplicate names, missing costs</text>
+  <text x="58" y="684" class="s">• quarantine with reason (nothing deleted)</text>
+  <text x="58" y="710" class="s">• lineage: every row → its bronze record</text>
+  <text x="58" y="736" class="s">• pipeline run log (step, status, seconds)</text>
+  <text x="58" y="762" class="s">• AI agent log (question, SQL, attempts)</text>
+  <text x="58" y="788" class="s">• results history in audit.dq_results</text>
+  <path d="M235 538 L235 500 L560 500 L560 472" class="line"/>
+
+  <rect x="460" y="520" width="800" height="360" rx="18" class="group"/>
+  <text x="480" y="546" class="g">AI LAYER · 100% LOCAL</text>
+
+  <rect x="480" y="565" width="200" height="295" rx="14" fill="url(#gold)"/>
+  <text x="498" y="600" class="w">Ollama</text>
+  <text x="498" y="630" class="ws">qwen3.5:4b (LLM)</text>
+  <text x="498" y="654" class="ws">bge-m3 (embeddings,</text>
+  <text x="498" y="676" class="ws">Arabic + English)</text>
+  <text x="498" y="712" class="ws">structured JSON output</text>
+  <text x="498" y="736" class="ws">LLM + embedding cache</text>
+  <text x="498" y="760" class="ws">time budgets for</text>
+  <text x="498" y="782" class="ws">an 8 GB laptop</text>
+
+  <rect x="700" y="565" width="270" height="88" rx="12" class="box"/>
+  <text x="716" y="595" class="t">Product Matching</text>
+  <text x="716" y="619" class="s">exact → bge-m3 → LLM judge</text>
+  <text x="716" y="640" class="s">(top-3) + human review</text>
+
+  <rect x="980" y="565" width="270" height="88" rx="12" class="box"/>
+  <text x="996" y="595" class="t">Catalog Builder</text>
+  <text x="996" y="619" class="s">clusters unmatched names,</text>
+  <text x="996" y="640" class="s">LLM proposes new products</text>
+
+  <rect x="700" y="668" width="270" height="88" rx="12" class="box"/>
+  <text x="716" y="698" class="t">Anomaly Detection</text>
+  <text x="716" y="722" class="s">robust z-score + LLM</text>
+  <text x="716" y="743" class="s">explanations (AR / EN)</text>
+
+  <rect x="980" y="668" width="270" height="88" rx="12" class="box"/>
+  <text x="996" y="698" class="t">Sales Forecast</text>
+  <text x="996" y="722" class="s">Holt damped + weekday,</text>
+  <text x="996" y="743" class="s">honest 14-day backtest</text>
+
+  <rect x="700" y="771" width="270" height="88" rx="12" class="box"/>
+  <text x="716" y="801" class="t">Text-to-SQL Agent</text>
+  <text x="716" y="825" class="s">schema RAG, guardrails,</text>
+  <text x="716" y="846" class="s">self-correction, memory</text>
+
+  <rect x="980" y="771" width="270" height="88" rx="12" class="box"/>
+  <text x="996" y="801" class="t">Executive Report</text>
+  <text x="996" y="825" class="s">LLM writes from verified</text>
+  <text x="996" y="846" class="s">numbers only (AR / EN)</text>
+
+  <path d="M1145 382 L1145 518" class="line"/>
+  <path d="M1262 620 L1282 620 L1282 480 L1385 480 L1385 402" class="line"/>
+
+  <rect x="1300" y="540" width="370" height="320" rx="14" class="box"/>
+  <text x="1318" y="574" class="g">HUMAN-IN-THE-LOOP &amp; SAFETY</text>
+  <text x="1318" y="606" class="s">• approve / reject AI product matches</text>
+  <text x="1318" y="632" class="s">• accept / reject new catalog products</text>
+  <text x="1318" y="658" class="s">• 👍 answers become agent examples</text>
+  <text x="1318" y="684" class="s">• SQL guard: SELECT only, gold schema</text>
+  <text x="1318" y="710" class="s">• read-only transaction + timeout</text>
+  <text x="1318" y="736" class="s">• passwords / personal data never copied</text>
+  <text x="1318" y="762" class="s">• decisions update dashboards instantly</text>
+  <path d="M1585 538 L1585 402" class="line"/>
+
+  <text x="40" y="950" class="s">Stack: Docker Compose · PostgreSQL 16 (pgvector image) · Python · FastAPI · sqlglot · NumPy · React + Vite + Recharts · Ollama (qwen3.5:4b, bge-m3)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4YmQ3ZDBiOC01YWZkLTQwMDUtOTIwYS1mMGUwMDU5Y2Y1NGUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaExbjANlA3AM/WNLW2A2CmIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3ZDEwNDlhMS0zYTZjLTQ0MmItOTBkMS0wODI5MDU3MGJjZjRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo0y6JjRSmRf+O+k4qooXLTQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg+DDY1YFCBMXlMi2GoA8/2iayHq0quq3qXhugFYgxnYCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFO76YtwX3MNEJRwoDIEuV4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBrxsMIEqW7QmkkhyjmKUa3RJWYkA0WisRoCl1C1kFpOZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSZIZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjhiZDdkMGI4LTVhZmQtNDAwNS05MjBhLWYwZTAwNTljZjU0ZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmE2ZDY1NDU5LTJjNDAtNDI4NC05ZmMyLWEyYmRjZmMyOTdhMXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD4MNjVgUIExeUyLYagDz/aJrIerSq6repeG6AViDGdgKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggRf5zk1TrSlD4tPuhT9AMjSGSEhG8lz+yC00zjG142sGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggDCMHYihV18Zh60X2/VqZtiABgml320rzHd2pngTarcJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMGG3xosaHj79YqnsGE+zs0i5CE1LX48wz3Cas7afMrKvIO8NEoG8nZIFXSkJREp8/dys8jVnCD5J5JFURPNIFk=</c2pa:manifest></metadata></svg>

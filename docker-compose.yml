@@ -1,0 +1,65 @@
+# project5 - local data stack. Nothing leaves this machine.
+#   docker compose up -d                      -> start Postgres
+#   docker compose --profile ui up -d         -> also start pgAdmin (web UI)
+#   docker compose run --rm --build loader    -> load JSON files into bronze
+name: project5
+
+services:
+  postgres:
+    # Postgres 16 + pgvector extension preinstalled (vectors for RAG / embeddings)
+    image: pgvector/pgvector:pg16
+    container_name: project5_postgres
+    restart: unless-stopped
+    env_file: .env
+    # Memory settings sized for a 1 GB container on an 8 GB laptop
+    command: >
+      postgres
+      -c shared_buffers=256MB
+      -c work_mem=16MB
+      -c maintenance_work_mem=128MB
+      -c max_connections=40
+    mem_limit: 1g
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data                        # database files survive restarts
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro   # runs ONLY on first start
+    healthcheck:
+      # $$ = let the container (not compose) expand the variable
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  pgadmin:
+    # Optional web UI: http://localhost:5050 (start only when needed to save RAM)
+    image: dpage/pgadmin4
+    container_name: project5_pgadmin
+    profiles: ["ui"]
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@local.dev
+      PGADMIN_DEFAULT_PASSWORD: admin
+    mem_limit: 384m
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+
+  loader:
+    # One-shot job: reads ./data/*.json and writes raw records into the bronze schema
+    build: ./loader
+    container_name: project5_loader
+    profiles: ["tools"]
+    env_file: .env
+    environment:
+      PGHOST: postgres               # service name works as hostname inside the Docker network
+    volumes:
+      - ./data:/data:ro              # read-only: source files can never be modified
+    mem_limit: 512m
+    depends_on:
+      postgres:
+        condition: service_healthy   # wait until Postgres actually accepts connections
+    command: ["python", "load_json.py", "/data"]
+
+volumes:
+  pg_data:
