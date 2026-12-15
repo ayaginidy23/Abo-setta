@@ -5,7 +5,7 @@
 > measures data quality on every run, and adds **six AI tools that run 100% locally** (Ollama),
 > all served through a bilingual (Arabic / English) React dashboard.
 
-![Architecture](docs/architecture.svg)
+![Architecture](docs/Architecture.png)
 
 > **Privacy:** company data is **not** in this repository. Everything runs on one machine;
 > no data is sent to any cloud service or external AI API.
